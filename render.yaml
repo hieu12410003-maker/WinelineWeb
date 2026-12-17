@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: wineline-web
+    runtime: node
+    plan: starter
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    # Luu y: Render Free plan khong ho tro persistent disk;
+    # neu dung Free plan hay xoa khoi `disk:` ben duoi va chap nhan DB tam thoi khi redeploy.
+    disk:
+      name: wineline-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: SEED_DEMO_ACCOUNTS
+        value: "false"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 12h
+      - key: DATA_DIR
+        value: /var/data/db
+      - key: UPLOADS_DIR
+        value: /var/data/uploads
+      - key: BACKUP_INTERVAL_HOURS
+        value: "24"
+      - key: REQUIRE_EMAIL_VERIFICATION
+        value: "false"
+      - key: VIETQR_BANK_ID
+        value: VCB
+      - key: VIETQR_ACCOUNT_NO
+        value: "0011008899556"
+      - key: VIETQR_ACCOUNT_NAME
+        value: CONG TY TNHH WINELINE
+      - key: APP_BASE_URL
+        sync: false

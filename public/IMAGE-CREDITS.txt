@@ -1,0 +1,78 @@
+Product photo credits
+=====================
+
+All photos below are stored locally in images/products/. Product names correspond
+to the visible bottle labels. Prices, stock, ratings, and tasting notes remain
+demonstration data and are not verified product specifications.
+
+w001.jpg - Chateau Panet Saint-Emilion Grand Cru 1997
+Author: ChickenFalls
+License: CC BY-SA 3.0
+Source: https://commons.wikimedia.org/wiki/File:Chateau_Panet_Saint-Emilion_Grand_Cru_1997.JPG
+License: https://creativecommons.org/licenses/by-sa/3.0/
+
+w002.jpg - Pio Cesare Barolo DOCG Wine Bottle and half bottle
+Author: Fareham Wine
+License: CC BY 2.0
+Source: https://www.flickr.com/photos/62243473@N05/15405286697
+License: https://creativecommons.org/licenses/by/2.0/
+
+w003.jpg - Chablis 1er Cru Montmains, Domaine Pascal Bouchard
+Author: Fareham Wine
+License: CC BY 2.0
+Source: https://www.flickr.com/photos/62243473@N05/16776720675
+License: https://creativecommons.org/licenses/by/2.0/
+
+w004.jpg - Champagne Taittinger Brut Millesime 2008
+Author: Fareham Wine
+License: CC BY 2.0
+Source: https://www.flickr.com/photos/62243473@N05/15317842256
+License: https://creativecommons.org/licenses/by/2.0/
+
+w005.jpg - Lagavulin Single Malt Scotch Whisky Aged 16 Years
+Author: Amitbalani
+License: CC0 1.0
+Source: https://commons.wikimedia.org/wiki/File:Lagavulin_Single_Malt_Scotch_Whisky_Aged_16_Years.jpg
+License: https://creativecommons.org/publicdomain/zero/1.0/
+
+w006.jpg - Martell Cognac Cordon Bleu
+Author: Geographer
+License: CC BY-SA 4.0
+Source: https://commons.wikimedia.org/wiki/File:Martell_Cognac_Cordon_Bleu.jpg
+License: https://creativecommons.org/licenses/by-sa/4.0/
+
+w007.jpg - Twisted Nose Winchester Dry Gin
+Author: Fareham Wine
+License: CC BY 2.0
+Source: https://www.flickr.com/photos/62243473@N05/15363049587
+License: https://creativecommons.org/licenses/by/2.0/
+
+w008.jpg - Pinot noir bottle held in the left hand
+Author: TudorTulok
+License: CC BY-SA 4.0
+Source: https://commons.wikimedia.org/wiki/File:Pinot_noir_bottle_held_in_the_left_hand.jpg
+License: https://creativecommons.org/licenses/by-sa/4.0/
+
+w009.jpg - Coteaux Varois en Provence rose
+Author: Marianne Casamance
+License: CC BY-SA 3.0
+Source: https://commons.wikimedia.org/wiki/File:Coteaux_Varois_en_Provence_ros%C3%A9.jpg
+License: https://creativecommons.org/licenses/by-sa/3.0/
+
+w010.jpg - Vereinigte Hospitien Schloss Saarfels Riesling trocken 2021
+Author: Wamito
+License: CC BY-SA 4.0
+Source: https://commons.wikimedia.org/wiki/File:Vereinigte_Hospitien_Riesling_trocken_2021_001.jpg
+License: https://creativecommons.org/licenses/by-sa/4.0/
+
+w011.jpg - Niepoort Crusted Port Wine Bottled 2011
+Author: Fareham Wine
+License: CC BY 2.0
+Source: https://www.flickr.com/photos/62243473@N05/14813763470
+License: https://creativecommons.org/licenses/by/2.0/
+
+w012.jpg - Alamos Malbec 2005
+Author: Bob Usselman
+License: CC BY-SA 2.0
+Source: https://commons.wikimedia.org/wiki/File:Alamos_Malbec_2005.jpg
+License: https://creativecommons.org/licenses/by-sa/2.0/

@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+data/*.db
+data/*.db-*
+data/backups/
+private_uploads/bills/*
+!private_uploads/bills/.gitkeep
+private_uploads/products/*
+uploads/
+.DS_Store
+Thumbs.db

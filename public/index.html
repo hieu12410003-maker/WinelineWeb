@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wineline — Rượu Vang Niên Vụ &amp; Quà Tặng Whisky Cao Cấp</title>
+  <meta name="description" content="Hệ thống hầm rượu vang niên vụ tuyển chọn &amp; quà tặng Whisky cao cấp. Nhập khẩu chính hãng, kiểm soát tồn kho thực tế theo niên vụ, giao bảo ôn toàn quốc.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wineline — Rượu Vang Niên Vụ &amp; Quà Tặng Whisky Cao Cấp">
+  <meta property="og:description" content="Rượu vang niên vụ tuyển chọn từ Pháp, Ý, Scotland, Đức và quà tặng doanh nghiệp cao cấp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/v5-addons.css">
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="topbar-left">
+        <span>Hotline tư vấn Sommelier: <strong>0946 698 008</strong></span>
+        <span class="topbar-sep">|</span>
+        <span>Showroom: Hà Nội · TP.HCM · Đà Nẵng</span>
+      </div>
+      <div class="topbar-right">
+        <span>Nhập khẩu chính hãng · Xuất hóa đơn VAT</span>
+        <span class="topbar-sep">|</span>
+        <span>Chỉ phục vụ khách hàng từ đủ 18 tuổi</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="wrap head-main">
+      <a class="brand" href="/" aria-label="Wineline trang chủ">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-text">
+          <span class="brand-name">WINELINE</span>
+          <span class="brand-sub">Fine Wine &amp; Whisky</span>
+        </span>
+      </a>
+
+      <div class="head-search">
+        <label class="sr-only" for="site-search">Tìm rượu vang, whisky, nhà sản xuất</label>
+        <input id="site-search" type="search" placeholder="Tìm tên rượu, niên vụ, giống nho, vùng trồng..." autocomplete="off">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      </div>
+
+      <div class="head-actions">
+        <button class="head-btn admin-btn" type="button" id="admin-trigger" hidden aria-haspopup="dialog">
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span>Quản trị</span>
+        </button>
+        <button class="head-btn" type="button" id="quiz-trigger" aria-haspopup="dialog">Quiz chọn rượu</button>
+        <button class="head-btn" type="button" id="track-trigger" aria-haspopup="dialog">Tra cứu đơn</button>
+        <button class="head-btn" type="button" id="compare-trigger" aria-haspopup="dialog">
+          <span>So sánh</span>
+          <span class="mini-count" id="compare-count" hidden>0</span>
+        </button>
+        <button class="head-btn" type="button" id="wishlist-trigger" aria-haspopup="dialog" aria-label="Danh sách yêu thích">
+          <span aria-hidden="true">♡</span>
+          <span class="mini-count" id="wishlist-count" hidden>0</span>
+        </button>
+        <button class="head-btn" type="button" id="support-trigger" aria-haspopup="dialog">
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          <span>Hỗ trợ</span>
+        </button>
+        <button class="head-btn" type="button" id="account-trigger" aria-haspopup="dialog">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
+          <span class="account-label" id="account-label">Đăng nhập</span>
+        </button>
+        <button class="head-btn cart-btn" type="button" data-open-cart aria-label="Mở giỏ hàng">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.1 10.5a2 2 0 0 0 2 1.5h8.4a2 2 0 0 0 2-1.5L21 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+          <span>Giỏ hàng</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Navigation -->
+    <div class="cat-nav-wrap">
+      <nav class="wrap cat-nav" aria-label="Danh mục chính">
+        <button type="button" data-quick-cat="Tất cả" class="active">Tất cả sản phẩm</button>
+        <button type="button" data-quick-cat="Vang đỏ">Rượu Vang Đỏ</button>
+        <button type="button" data-quick-cat="Vang trắng">Rượu Vang Trắng</button>
+        <button type="button" data-quick-cat="Champagne">Champagne</button>
+        <button type="button" data-quick-cat="Whisky">Whisky Single Malt</button>
+        <button type="button" data-quick-cat="Cognac">Cognac &amp; Gin</button>
+        <button type="button" class="nav-gift" id="nav-gift-filter">Quà Tặng Rượu &amp; Whisky</button>
+        <a href="#pick">Gợi ý Sommelier</a>
+        <a href="#showroom">Showroom &amp; Cam kết</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <div class="wrap hero-wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">Hầm Rượu Tuyển Chọn Theo Niên Vụ · Est. 2018</p>
+          <h1 id="hero-title">Rượu vang niên vụ &amp; Quà tặng Whisky cao cấp cho những dịp xứng tầm.</h1>
+          <p class="hero-copy">Mỗi chai rượu tại Wineline được quản lý minh bạch theo từng năm thu hoạch, tồn kho thực tế và quy cách hộp quà biếu tặng. Thành viên VIP &amp; VVIP hưởng đặc quyền ưu đãi lên tới 15%.</p>
+          <div class="hero-actions">
+            <a class="btn gold" href="#catalog">Khám phá hầm rượu →</a>
+            <button class="btn outline" type="button" id="hero-gift-btn">Xem bộ quà tặng Whisky &amp; Vang</button>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="hero-stat">
+            <strong>Đa niên vụ</strong>
+            <span>Chọn năm thu hoạch &amp; hộp quà trực tiếp trên từng sản phẩm</span>
+          </div>
+          <div class="hero-stat">
+            <strong>Đặc quyền VIP / VVIP</strong>
+            <span>Tích lũy lên hạng VIP hoặc nâng gói VIP / VVIP hưởng chiết khấu 8% – 15%</span>
+          </div>
+          <div class="hero-stat">
+            <strong>14°C – 16°C</strong>
+            <span>Bảo quản chuẩn hầm rượu &amp; đóng gói chống sốc chuyên dụng</span>
+          </div>
+          <div class="hero-stat">
+            <strong>Quà biếu cao cấp</strong>
+            <span>Hộp gỗ sơn mài &amp; set 2 ly pha lê tặng sếp, đối tác doanh nghiệp</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Gift Collections -->
+    <section class="wrap section" id="gifts" aria-labelledby="gift-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Quà tặng doanh nghiệp &amp; Biếu sếp</p>
+          <h2 id="gift-title">Tuyển chọn hộp quà rượu vang &amp; Whisky theo ngân sách</h2>
+          <p class="section-sub">Lựa chọn nhanh theo phân khúc biếu tặng — có sẵn hộp gỗ sơn mài, hộp da và set kèm 2 ly pha lê.</p>
+        </div>
+      </div>
+      <div class="gift-grid">
+        <button class="gift-card" type="button" data-preset-gift="under2">
+          <span class="gift-badge">Dưới 2.000.000₫</span>
+          <h3>Quà Tặng Tinh Gọn &amp; Thanh Lịch</h3>
+          <p>Vang trắng Chablis, Riesling Đức, Rosé Provence và Gin thủ công — phù hợp biếu gia đình, bạn bè, tiệc nhẹ.</p>
+          <span class="gift-link">Lọc sản phẩm phân khúc này →</span>
+        </button>
+        <button class="gift-card" type="button" data-preset-gift="2to5">
+          <span class="gift-badge">2.000.000₫ – 5.000.000₫</span>
+          <h3>Hộp Quà Đối Tác &amp; Vang Grand Cru</h3>
+          <p>Saint-Émilion Grand Cru, Barolo DOCG, Champagne Taittinger Millésimé kèm tùy chọn hộp gỗ cao cấp.</p>
+          <span class="gift-link">Lọc sản phẩm phân khúc này →</span>
+        </button>
+        <button class="gift-card" type="button" data-preset-gift="over5">
+          <span class="gift-badge">Trên 5.000.000₫ · Đặc quyền</span>
+          <h3>Quà Biếu Sếp — Whisky &amp; Cognac Hiếm</h3>
+          <p>Lagavulin 16 YO Single Malt, Martell Cordon Bleu kèm set hộp quà gỗ sơn mài &amp; 2 ly pha lê thủ công.</p>
+          <span class="gift-link">Lọc sản phẩm phân khúc này →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Catalog with Sidebar Filters -->
+    <section class="wrap section" id="catalog" aria-labelledby="catalog-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Danh mục hầm rượu</p>
+          <h2 id="catalog-title">Bộ sưu tập rượu tuyển chọn</h2>
+          <p class="section-sub">Nhấn vào từng sản phẩm để chuyển đổi niên vụ, chọn hộp quà tặng và kiểm tra tồn kho thực tế.</p>
+        </div>
+      </div>
+
+      <div class="catalog-layout">
+        <!-- Sidebar -->
+        <aside class="filter-sidebar" aria-label="Bộ lọc sản phẩm">
+          <div class="filter-head">
+            <h3>Bộ lọc tuyển chọn</h3>
+            <button type="button" class="clear-btn" id="reset-filters">Đặt lại</button>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-title">Loại rượu</span>
+            <div class="filter-list" id="sidebar-categories"></div>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-title" for="country-filter">Quốc gia / Xuất xứ</label>
+            <select id="country-filter">
+              <option value="all">Tất cả quốc gia</option>
+              <option value="Pháp">Pháp</option>
+              <option value="Ý">Ý</option>
+              <option value="Scotland">Scotland</option>
+              <option value="Đức">Đức</option>
+              <option value="Anh">Anh</option>
+              <option value="Bồ Đào Nha">Bồ Đào Nha</option>
+              <option value="Argentina">Argentina</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-title" for="price-filter">Khoảng giá</label>
+            <select id="price-filter">
+              <option value="all">Mọi mức giá</option>
+              <option value="under2">Dưới 2.000.000₫</option>
+              <option value="2to5">2.000.000₫ – 5.000.000₫</option>
+              <option value="over5">Trên 5.000.000₫</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-title" for="abv-filter">Nồng độ cồn (% ABV)</label>
+            <select id="abv-filter">
+              <option value="all">Mọi nồng độ</option>
+              <option value="light">Nhẹ (&lt; 13% ABV)</option>
+              <option value="medium">Vang tiêu chuẩn (13% – 15%)</option>
+              <option value="strong">Rượu mạnh (≥ 20% ABV)</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-title">Tiêu chí nhanh</span>
+            <label class="check-row"><input type="checkbox" id="filter-instock"> Chỉ hiện sản phẩm còn hàng</label>
+            <label class="check-row"><input type="checkbox" id="filter-gift"> Có phiên bản Hộp quà tặng</label>
+            <label class="check-row"><input type="checkbox" id="filter-sale"> Đang có ưu đãi</label>
+          </div>
+        </aside>
+
+        <!-- Product List -->
+        <div>
+          <div class="catalog-bar">
+            <p class="result-line" id="result-count" role="status" aria-live="polite"></p>
+            <div class="sort-wrap">
+              <label for="sort-filter">Sắp xếp:</label>
+              <select id="sort-filter">
+                <option value="featured">Nổi bật</option>
+                <option value="price-asc">Giá thấp đến cao</option>
+                <option value="price-desc">Giá cao đến thấp</option>
+                <option value="rating">Đánh giá cao nhất</option>
+                <option value="newest">Niên vụ mới nhất</option>
+              </select>
+            </div>
+          </div>
+          <div class="product-grid" id="product-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <section class="trust-strip" id="showroom" aria-label="Cam kết dịch vụ">
+      <div class="wrap trust-inner">
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">✦</span>
+          <div>
+            <strong>Nhập khẩu nguyên chai</strong>
+            <small>Đầy đủ chứng từ nguồn gốc, xuất hóa đơn VAT cho doanh nghiệp.</small>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">❖</span>
+          <div>
+            <strong>Hộp quà thiết kế riêng</strong>
+            <small>Hộp gỗ sơn mài, hộp da &amp; ly pha lê sẵn sàng cho quà biếu VIP.</small>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">✓</span>
+          <div>
+            <strong>Kiểm soát tồn kho từng niên vụ</strong>
+            <small>Trừ kho thời gian thực &amp; tự động hoàn kho minh bạch khi hủy đơn.</small>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">18+</span>
+          <div>
+            <strong>Tuân thủ Nghị định 24/2020</strong>
+            <small>Xác minh đủ 18 tuổi, giao nhận kiểm tra CCCD người nhận.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sommelier Pick -->
+    <section class="wrap section" id="pick" aria-labelledby="pick-title">
+      <div class="pick-box">
+        <div class="pick-visual" id="pick-visual"></div>
+        <div class="pick-copy">
+          <p class="eyebrow">Gợi ý từ Sommelier Wineline</p>
+          <h2 id="pick-title">Château Panet Saint-Émilion Grand Cru</h2>
+          <p id="pick-story"></p>
+          <div id="pick-radar"></div>
+          <div class="pick-profile" id="pick-profile"></div>
+          <p id="pick-pairing" style="color:var(--wine);font-size:12.5px;margin-bottom:14px;"></p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn" type="button" id="pick-view">Chọn niên vụ &amp; Chi tiết</button>
+            <button class="btn outline" type="button" id="pick-quiz-btn">Làm Sommelier Quiz →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/"><span class="brand-mark" style="border-color:#d5b071;color:#fff;background:transparent">W</span><span class="brand-text"><span class="brand-name">WINELINE</span><span class="brand-sub">Fine Wine &amp; Whisky</span></span></a>
+          <p style="margin-top:10px">Hệ thống hầm rượu vang niên vụ và quà tặng rượu mạnh cao cấp. Tuyển chọn trực tiếp từ các điền trang danh tiếng tại Pháp, Ý, Scotland, Đức.</p>
+        </div>
+        <div>
+          <h3>Hệ thống Showroom</h3>
+          <p><strong>Hà Nội:</strong> Số 78 Vũ Phạm Hàm, Cầu Giấy<br><strong>TP.HCM:</strong> Số 188 Nguyễn Văn Thủ, Q.1<br><strong>Đà Nẵng:</strong> Số 21 Hùng Vương, Hải Châu</p>
+        </div>
+        <div>
+          <h3>Danh mục &amp; Thành viên</h3>
+          <a href="#catalog">Bộ sưu tập rượu vang &amp; Whisky</a>
+          <a href="#gifts">Quà tặng doanh nghiệp &amp; Biếu sếp</a>
+          <a href="#" id="footer-vip-link">Chương trình thành viên VIP / VVIP</a>
+          <a href="#" id="footer-track-link">Tra cứu đơn hàng khách vãng lai</a>
+          <a href="#" id="footer-support-link">Gửi yêu cầu tư vấn &amp; hỗ trợ</a>
+        </div>
+        <div>
+          <h3>Hỗ trợ khách hàng</h3>
+          <p>Hotline: <strong>0946 698 008</strong><br>Email: sommelier@wineline.vn<br>Giờ mở cửa: 08:30 – 21:30 hằng ngày</p>
+          <small id="footer-promos">Xem mã ưu đãi đang mở trong giỏ hàng.</small>
+        </div>
+      </div>
+      <div class="legal">
+        Uống có trách nhiệm. Không bán và không giao đồ uống có cồn cho người dưới 18 tuổi, phụ nữ mang thai hoặc người điều khiển phương tiện giao thông. Ảnh sản phẩm sử dụng theo giấy phép Creative Commons — xem chi tiết ghi công tác giả tại <a href="/IMAGE-CREDITS.txt" target="_blank" rel="noopener" style="display:inline;color:#ebd2a2;text-decoration:underline">IMAGE-CREDITS.txt</a>.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick View / Product Detail Dialog -->
+  <dialog class="quick-dialog" id="quick-dialog" aria-labelledby="quick-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Đóng">×</button>
+    <div id="quick-content"></div>
+  </dialog>
+
+  <!-- Cart Drawer -->
+  <dialog class="drawer" id="cart-dialog" aria-labelledby="cart-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Đóng">×</button>
+    <h2 id="cart-title">Giỏ hàng của bạn</h2>
+    <div id="cart-content"></div>
+  </dialog>
+
+  <!-- Checkout Dialog -->
+  <dialog class="modal-md" id="checkout-dialog" aria-labelledby="checkout-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Đóng">×</button>
+    <h2 id="checkout-title">Thanh toán đơn hàng</h2>
+    <div id="checkout-content"></div>
+  </dialog>
+
+  <!-- Order Success & Live VietQR Dialog -->
+  <dialog class="modal-md" id="order-success-dialog" aria-labelledby="order-success-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Đóng">×</button>
+    <h2 id="order-success-title">Đặt hàng thành công</h2>
+    <div id="order-success-content"></div>
+  </dialog>
+
+  <!-- Account Dialog -->
+  <dialog class="modal-md" id="account-dialog" aria-labelledby="account-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Đóng">×</button>
+    <h2 id="account-title">Tài khoản Wineline</h2>
+    <div id="account-panel"></div>
+  </dialog>
+
+  <!-- Admin Portal Dialog -->
+  <dialog class="modal-lg" id="admin-dialog" aria-labelledby="admin-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Đóng">×</button>
+    <h2 id="admin-title">Cổng Quản Trị Hệ Thống WineLine</h2>
+    <div id="admin-panel"></div>
+  </dialog>
+
+  <!-- Customer Support Dialog -->
+  <dialog class="modal-md" id="support-dialog" aria-labelledby="support-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Đóng">×</button>
+    <h2 id="support-title">Tư vấn Sommelier &amp; Hỗ trợ khách hàng</h2>
+    <div id="support-panel"></div>
+  </dialog>
+
+  <!-- Sommelier Quiz Dialog -->
+  <dialog class="modal-md" id="quiz-dialog" aria-labelledby="quiz-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Đóng">×</button>
+    <h2 id="quiz-title">Sommelier Quiz — Tìm chai rượu hợp gu</h2>
+    <div id="quiz-panel"></div>
+  </dialog>
+
+  <!-- Guest Order Tracking Dialog -->
+  <dialog class="modal-md" id="track-dialog" aria-labelledby="track-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Đóng">×</button>
+    <h2 id="track-title">Tra cứu đơn hàng</h2>
+    <div id="track-panel"></div>
+  </dialog>
+
+  <!-- Compare Dialog -->
+  <dialog class="modal-lg" id="compare-dialog" aria-labelledby="compare-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Đóng">×</button>
+    <h2 id="compare-title">So sánh chai rượu (tối đa 3 chai)</h2>
+    <div id="compare-panel"></div>
+  </dialog>
+
+  <!-- Wishlist Dialog -->
+  <dialog class="modal-md" id="wishlist-dialog" aria-labelledby="wishlist-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Đóng">×</button>
+    <h2 id="wishlist-title">Danh sách rượu yêu thích</h2>
+    <div id="wishlist-panel"></div>
+  </dialog>
+
+  <!-- Age Gate 18+ Dialog -->
+  <dialog class="age-dialog" id="age-dialog" aria-labelledby="age-title">
+    <span class="brand-mark" style="margin:0 auto 8px;width:36px;height:36px;font-size:18px;">W</span>
+    <h1 id="age-title">Xác minh độ tuổi hợp pháp (18+)</h1>
+    <p>Theo quy định pháp luật Việt Nam về kinh doanh đồ uống có cồn, vui lòng nhập <strong>Ngày sinh</strong> của bạn để tiếp tục truy cập Wineline.</p>
+    <form id="age-form">
+      <div class="dob-row">
+        <select id="age-day" aria-label="Ngày sinh" required></select>
+        <select id="age-month" aria-label="Tháng sinh" required></select>
+        <select id="age-year" aria-label="Năm sinh" required></select>
+      </div>
+      <div class="field-err" id="age-error" role="alert" style="margin-bottom:10px;text-align:center;"></div>
+      <div style="display:flex;gap:8px;justify-content:center;">
+        <button class="btn" type="submit" id="age-submit">Xác nhận đủ 18 tuổi</button>
+        <button class="btn outline" type="button" id="age-under">Tôi dưới 18 tuổi</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/js/sommelier.js" defer></script>
+  <script src="/js/app.js" defer></script>
+</body>
+</html>
