@@ -644,6 +644,64 @@ async function openDatabase() {
   }
 }
 
+function findAvailablePhone(preferred) {
+  if (preferred && !get("SELECT id FROM users WHERE phone = ?", [preferred])) {
+    return preferred;
+  }
+  for (let i = 0; i < 20; i++) {
+    const candidate = "09" + String(crypto.randomInt(10000000, 99999999));
+    if (!get("SELECT id FROM users WHERE phone = ?", [candidate])) {
+      return candidate;
+    }
+  }
+  return "09" + String(Date.now()).slice(-8);
+}
+
+/**
+ * Bootstrap Admin & Demo accounts from environment variables on every DB init
+ * across all environments (including production) if they do not yet exist.
+ */
+function ensureEnvAccounts() {
+  const specs = [
+    {
+      email: String(process.env.ADMIN_EMAIL || "").trim().toLowerCase(),
+      password: String(process.env.ADMIN_PASSWORD || ""),
+      role: "admin",
+      prefix: "ADM-",
+      fullName: "Quản trị viên WineLine",
+      preferredPhone: "0901234567",
+      dob: "1995-01-10",
+      address: "Văn phòng WineLine Demo, Hà Nội"
+    },
+    {
+      email: String(process.env.DEMO_EMAIL || "").trim().toLowerCase(),
+      password: String(process.env.DEMO_PASSWORD || ""),
+      role: "customer",
+      prefix: "USR-",
+      fullName: "Nguyễn Minh Anh",
+      preferredPhone: "0912345678",
+      dob: "2000-05-15",
+      address: "Số 12 Phố Mẫu, Quận Ba Đình, Hà Nội"
+    }
+  ];
+
+  for (const acc of specs) {
+    if (!acc.email || !acc.password) continue;
+    const existing = get("SELECT id FROM users WHERE email = ?", [acc.email]);
+    if (existing) continue;
+
+    const id = generateUniqueId(acc.prefix, "users", "id", 4);
+    const phone = findAvailablePhone(acc.preferredPhone);
+    const passwordHash = bcrypt.hashSync(acc.password, 10);
+
+    runNoSave(
+      `INSERT INTO users (id, role, tier, total_wine_spent, full_name, email, phone, dob, address, password_hash, email_verified, created_at)
+       VALUES (?, ?, 'standard', 0, ?, ?, ?, ?, ?, ?, 1, ?)`,
+      [id, acc.role, acc.fullName, acc.email, phone, acc.dob, acc.address, passwordHash, new Date().toISOString()]
+    );
+  }
+}
+
 async function initDb() {
   if (db) return db;
   await openDatabase();
@@ -679,25 +737,34 @@ async function initDb() {
     });
   }
 
-  // Only seed demo accounts in non-production when explicitly enabled
+  // Only seed sample accounts in non-production when explicitly enabled and credentials are provided via env
   const shouldSeedDemo =
     process.env.NODE_ENV !== "production" &&
     process.env.SEED_DEMO_ACCOUNTS === "true";
 
   if ((get("SELECT COUNT(*) AS cnt FROM users")?.cnt || 0) === 0 && shouldSeedDemo) {
     transaction(() => {
+      const demoPass = process.env.DEMO_PASSWORD || crypto.randomBytes(16).toString("hex");
+      const adminPass = process.env.ADMIN_PASSWORD || crypto.randomBytes(16).toString("hex");
+      const demoEmail = String(process.env.DEMO_EMAIL || "khachhang@wineline.demo").trim().toLowerCase();
+      const adminEmail = String(process.env.ADMIN_EMAIL || "admin@wineline.demo").trim().toLowerCase();
+
       runNoSave(
         `INSERT INTO users (id, role, tier, total_wine_spent, full_name, email, phone, dob, address, password_hash, email_verified, created_at)
-         VALUES ('USR-001', 'customer', 'standard', 0, 'Nguyễn Minh Hiếu', 'hieu12410003@caodangvietmyhanoi.edu.vn', '0912345678', '2000-05-15', 'Số 78 Vũ Phạm Hàm, Cầu Giấy, Hà Nội', ?, 1, ?)`,
-        [bcrypt.hashSync("Wine@1234", 10), new Date().toISOString()]
+         VALUES ('USR-001', 'customer', 'standard', 0, 'Nguyễn Minh Anh', ?, '0912345678', '2000-05-15', 'Số 12 Phố Mẫu, Quận Ba Đình, Hà Nội', ?, 1, ?)`,
+        [demoEmail, bcrypt.hashSync(demoPass, 10), new Date().toISOString()]
       );
       runNoSave(
         `INSERT INTO users (id, role, tier, total_wine_spent, full_name, email, phone, dob, address, password_hash, email_verified, created_at)
-         VALUES ('ADM-001', 'admin', 'standard', 0, 'Quản trị viên WineLine', 'admin@wineline.vn', '0901234567', '1995-01-10', 'Showroom WineLine — 78 Vũ Phạm Hàm, Hà Nội', ?, 1, ?)`,
-        [bcrypt.hashSync("Admin@1234", 10), new Date().toISOString()]
+         VALUES ('ADM-001', 'admin', 'standard', 0, 'Quản trị viên WineLine', ?, '0901234567', '1995-01-10', 'Văn phòng WineLine Demo, Hà Nội', ?, 1, ?)`,
+        [adminEmail, bcrypt.hashSync(adminPass, 10), new Date().toISOString()]
       );
     });
   }
+
+  transaction(() => {
+    ensureEnvAccounts();
+  });
 
   persistSqlJs();
   return db;
